@@ -86,12 +86,12 @@ strings = evalState decodeStrings (hdrDecodingTbl + dwordAt hdrDecodingTbl, hdrR
 decodeStrings =
   do eos   <- isEOS
      if eos then return [] else do
-     type_ <- peekUByte
-     if type_ < 0xE0 then return [] else do
-     pos   <- getPos
-     s  <- decodeString
-     ss <- decodeStrings
-     return ((pos,s):ss)
+       type_ <- peekUByte
+       if type_ < 0xE0 then return [] else do
+         pos   <- getPos
+         s  <- decodeString
+         ss <- decodeStrings
+         return ((pos,s):ss)
 
 
 decodeString =
